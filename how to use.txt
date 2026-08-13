@@ -1,104 +1,14 @@
-1. 安装 GSI 配置
-将 gamestate_integration_c4_audio.cfg 放入 CS2：
-...\Counter-Strike Global Offensive\game\csgo\cfg\
-然后重启游戏。
-原理：CS2 会自动加载 gamestate_integration_*.cfg，通过官方 GSI 接口把 C4/回合状态发送给本程序，因此不需要在控制台 exec。
-2. 替换音频
-要更换音频，准备一个 WAV 格式音频，命名为：
-bbkb.wav
-然后替换：
-sounds\bbkb\bbkb.wav
-无需重新编译程序。
-3. 使用
-进入地图前运行：
-cskillconfirm-c4-audio.exe
-程序保持后台运行即可。
-C4 安装完成 → 自动播放 bbkb.wav
-C4 被拆除 / 爆炸 / 回合结束 → 自动停止
-下一回合可以再次触发。
-可以，直接做成适合放 GitHub README / Release 里的简洁中英双语版：
+CS2 C4 Audio - Quick Guide
 
-# CS2 C4 Custom Audio / CS2 C4 自定义音频
+1. Copy gamestate_integration_c4_audio.cfg to:
+   ...\Counter-Strike Global Offensive\game\csgo\cfg\
+   Then restart CS2.
 
-## 中文说明
+2. Put one WAV file directly in the sounds directory.
+   The file can have any valid Windows file name and does not need to be renamed.
+   Do not put it in a subdirectory.
 
-### 1. 安装 GSI 配置
+3. Run cskillconfirm-c4-audio.exe before entering a map and keep it running.
 
-将：
-
-`gamestate_integration_c4_audio.cfg`
-
-放入 CS2 的：
-
-`...\Counter-Strike Global Offensive\game\csgo\cfg\`
-
-然后重启 CS2。
-
-**原理：** CS2 会自动加载 `gamestate_integration_*.cfg` 文件，并通过官方 GSI（Game State Integration）接口将 C4 和回合状态发送给本程序，因此不需要在控制台手动执行 `exec`。
-
-### 2. 替换自定义音频
-
-准备一个 **WAV 格式**的音频文件，并命名为：
-
-`bbkb.wav`
-
-然后替换：
-
-`sounds\bbkb\bbkb.wav`
-
-无需重新编译程序。
-
-### 3. 使用
-
-进入地图前运行：
-
-`cskillconfirm-c4-audio.exe`
-
-保持程序在后台运行即可。
-
-- C4 安装完成 → 自动播放 `bbkb.wav`
-- C4 被拆除 / 爆炸 / 回合结束 → 自动停止播放
-- 下一回合可以再次触发
-
-
----
-
-## English Guide
-
-### 1. Install the GSI Configuration
-
-Copy:
-
-`gamestate_integration_c4_audio.cfg`
-
-to your CS2 configuration folder:
-
-`...\Counter-Strike Global Offensive\game\csgo\cfg\`
-
-Then restart CS2.
-
-**How it works:** CS2 automatically loads files named `gamestate_integration_*.cfg`. The official GSI (Game State Integration) interface sends C4 and round-state information to this program, so you do **not** need to manually run the configuration with `exec`.
-
-### 2. Replace the Custom Audio
-
-Prepare an audio file in **WAV format** and rename it to:
-
-`bbkb.wav`
-
-Then replace:
-
-`sounds\bbkb\bbkb.wav`
-
-No recompilation is required.
-
-### 3. Usage
-
-Before entering a map, run:
-
-`cskillconfirm-c4-audio.exe`
-
-Keep the program running in the background.
-
-- C4 planted → automatically plays `bbkb.wav`
-- C4 defused / exploded / round ended → stops playback
-- The audio can be triggered again in the next round
+The audio starts when the C4 is planted and stops when it is defused, explodes,
+or the round ends. It can trigger again in the next round.

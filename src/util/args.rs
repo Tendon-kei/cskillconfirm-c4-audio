@@ -13,7 +13,7 @@ pub struct Args {
     /// list all available audio devices
     #[arg(short, long, default_value = "false")]
     pub list_devices: bool,
-    /// Audio file to play (default: sounds/bbkb/bbkb.wav, resolved near the executable)
+    /// Override automatic WAV discovery in the sounds directory
     #[arg(long, value_name = "PATH")]
     pub c4_audio: Option<PathBuf>,
     /// Playback volume (0.0 = silent, 1.0 = full volume)
